@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz 2 Semanas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marck+Script&display=swap" rel="stylesheet">
+
+<style>
+    /* Estilos del BODY adaptados para centrar el contenido (como en el segundo ejemplo) */
+    body {
+        margin: 0;
+        padding: 0;
+        background-color: #ffe6ef; /* Mismo color de fondo */
+        font-family: "Marck Script", cursive;
+        display: flex; /* Nuevo: Flexbox para centrar */
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh; /* Nuevo: Ocupar toda la altura de la vista */
+    }
+
+    /* TÍTULO */
+    #title {
+        margin-top: 0px; /* Se elimina el margen superior original, se centra con Flexbox */
+        margin-bottom: 20px; /* Espacio debajo del título */
+        font-size: 45px; /* Tamaño adaptado del segundo ejemplo */
+        color: #4a4a4a; /* Color adaptado del segundo ejemplo */
+    }
+
+    /* SOBRE - Se usan los estilos interactivos del segundo ejemplo */
+    .envelope {
+        width: 480px; /* Ancho adaptado del segundo ejemplo */
+        height: 280px; /* Alto adaptado del segundo ejemplo */
+        background: #ffb6c9;
+        border-radius: 12px;
+        position: relative;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .envelope:hover {
+        transform: scale(1.03);
+    }
+
+    .top-flap {
+        width: 100%;
+        height: 100%;
+        background: #ff9fb8;
+        position: absolute;
+        top: 0;
+        left: 0;
+        clip-path: polygon(0 0, 100% 0, 50% 60%);
+        transform-origin: top;
+        transition: transform 0.7s ease;
+    }
+
+    .heart {
+        width: 50px;
+        height: 50px;
+        background: #ff4d75;
+        position: absolute;
+        bottom: 22px;
+        left: 50%;
+        transform: translateX(-50%);
+        clip-path: path("M24.8 4.6c-2.6 0-5 1.2-6.8 3.2C16 5.8 13.6 4.6 11 4.6 6.5 4.6 3 8.2 3 12.7c0 7.3 10.4 12.6 14.8 17.5C22.6 25.3 33 20 33 12.7c0-4.5-3.5-8.1-8.2-8.1z");
+    }
+
+    /* CARTA - Se usan los estilos de la carta del segundo ejemplo */
+    .carta {
+        width: 500px;
+        padding: 35px;
+        background: white;
+        font-size: 19px;
+        color: #444;
+        line-height: 1.6;
+        border-radius: 12px;
+        position: absolute;
+        top: 140px;
+        left: 50%;
+        transform: translateX(-50%) translateY(40px);
+        opacity: 0;
+        transition: 0.8s ease;
+        font-family: Arial, sans-serif;
+    }
+
+    /* Estados de apertura */
+    .open .top-flap {
+        transform: rotateX(180deg);
+    }
+
+    .open .carta {
+        opacity: 1;
+        transform: translateX(-50%) translateY(-90px);
+    }
+
+    /* CORAZONES ANIMADOS - Se mantienen los estilos de animación */
+    .heart-float {
+        position: fixed;
+        color: #ff4d75;
+        font-size: 30px;
+        animation: floatUp 2s linear forwards;
+        pointer-events: none;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0); opacity: 1; }
+        100% { transform: translateY(-150px); opacity: 0; }
+    }
+</style>
+</head>
+
+<body>
+
+<h1 id="title">Feliz 2 semanitas mi niña ❤️</h1>
+
+<audio id="music" src="https://raw.githubusercontent.com/sebasti30011/from-the-start/eba092c490fe4a22070dde31285b6ca797a9c49d/Fromthestart.mp3"></audio>
+
+<div class="envelope" onclick="openCard(event)">
+    <div class="top-flap"></div>
+    <div class="heart"></div>
+
+    <div class="carta">
+        <strong>Carta por nuestras dos semanas</strong><br><br>
+        No sé cómo explicar lo rápido que pasó el tiempo y, al mismo tiempo,
+        lo especial que se siente cada día contigo. Hoy cumplimos dos semanas,
+        y aunque para muchos pueda parecer poquito, para mí significa muchísimo.
+        Porque en este tiempo tú te has convertido en una parte bonita de mis días,
+        en alguien que me hace sonreír sin intención y en una razón para querer ser mejor.<br><br>
+
+        Me gusta cómo hablamos, cómo bromeamos, cómo a veces nos ponemos serios
+        y otras veces tonteamos sin sentido. Me gusta que, aun siendo algo tan nuevo,
+        ya se sienta tan nuestro. Contigo todo es simple, natural, bonito…
+        como si encajara sin que lo intentemos.<br><br>
+
+        Gracias por aparecer justo cuando no lo esperaba y hacer que estas dos semanas
+        se sientan como un pequeño comienzo de algo que quiero seguir construyendo contigo.
+        No prometo perfección, pero sí cuidar lo que estamos formando,
+        porque tú vales la pena.<br><br>
+
+        Feliz 2 semanas. A tu lado, todo se siente un poquito mejor. 💗
+    </div>
+</div>
+
+<script>
+function openCard(e) {
+    const envelope = document.querySelector(".envelope");
+    const music = document.getElementById("music");
+
+    envelope.classList.toggle("open");
+
+    if (envelope.classList.contains("open")) {
+        music.play();
+        createHearts(e);
+    } else {
+        music.pause();
+        music.currentTime = 0;
+    }
+}
+
+function createHearts(e) {
+    for (let i = 0; i < 12; i++) {
+        let heart = document.createElement("div");
+        heart.classList.add("heart-float");
+        heart.innerHTML = "❤️";
+        heart.style.left = (e.clientX + (Math.random() * 80 - 40)) + "px";
+        heart.style.top = (e.clientY + (Math.random() * 80 - 40)) + "px";
+        heart.style.fontSize = (25 + Math.random() * 20) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 2000);
+    }
+}
+</script>
+
+<div style="position: absolute; top: 20px; left: 20px;">
+    <video src="https://raw.githubusercontent.com/sebasti30011/julia1/a345ce2848382f13378da5a232a3ffadc84c6418/juli1.mp4" width="150" autoplay loop muted></video>
+</div>
+
+<div style="position: absolute; top: 20px; right: 20px;">
+    <video src="https://raw.githubusercontent.com/sebasti30011/julia2/ec4822a56c5af71649d05312e22aef274a7cef1f/juli2.mp4" width="150" autoplay loop muted></video>
+</div>
+
+<div style="position: absolute; bottom: 20px; left: 20px;">
+    <video src="https://raw.githubusercontent.com/sebasti30011/julia3/6c022b52d751d5083e6e5fe145fb851600976cb9/juli3.mp4" width="150" autoplay loop muted></video>
+</div>
+
+<div style="position: absolute; bottom: 20px; right: 20px;">
+    <video src="https://raw.githubusercontent.com/sebasti30011/julia4/bdd128b77a981f44f632657d6aeb5230a55f0776/juli4.mp4" width="150" autoplay loop muted></video>
+</div>
+
+</body>
+</html>
